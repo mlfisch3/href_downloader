@@ -251,29 +251,15 @@ def run():
 if __name__ == "__main__":
     session.initialize_session()
 
-    query_params = st.experimental_get_query_params()
-    for k, v in query_params.items():
-        st.session_state.query_params[k] = v[0]
-        st.session_state.query_params.setdefault(k, v[0])
+query_params = st.query_params
+for k, v in query_params.items():
+    st.session_state.query_params[k] = v
+    st.session_state.query_params.setdefault(k, v)
 
-    if "cache" in query_params:
-        st.session_state.cache_clearance = query_params["cache"][0]
-    else:
-        st.session_state.cache_clearance = False
+st.session_state.cache_clearance = query_params.get("cache", False)
+st.session_state.show_resource_usage = query_params.get("resources", False)
+st.session_state.show_console = query_params.get("console", False)
+st.session_state.debug = query_params.get("debug", False)
+st.session_state.reconfig = query_params.get("reconfig", False)
 
-    if "resources" in query_params:
-        st.session_state.show_resource_usage = query_params["resources"][0]
-    else:
-        st.session_state.show_resource_usage = False
-
-    if "console" in query_params:
-        st.session_state.show_console = query_params["console"][0]
-    else:
-        st.session_state.show_console = False
-
-    if "debug" in query_params:
-        st.session_state.debug = query_params["debug"][0]
-    else:
-        st.session_state.debug = False
-
-    run()
+run()
